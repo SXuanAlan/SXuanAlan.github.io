@@ -1,0 +1,258 @@
+%-------------------------------------------------------------------------------
+% Shixuan (Alan) Zhao -- Curriculum Vitae (two pages)
+%
+% For sending to professors (PhD applications). It is not part of the website:
+% the homepage keeps linking to the one-page resume, Alan_Zhao_Resume.pdf.
+%
+% Compiles with pdfLaTeX (e.g. Overleaf) and with XeLaTeX / Tectonic; the PDF
+% next to this file was built with Tectonic. Both pages are nearly full (about
+% one spare line on page 2), so check the page count after any edit.
+%-------------------------------------------------------------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \input{glyphtounicode}
+  \pdfgentounicode=1            % keep the PDF text machine readable
+\fi
+\usepackage{newtxtext}          % Times-like text face (TeX Gyre Termes)
+\usepackage[letterpaper, left=0.65in, right=0.65in, top=0.5in, bottom=0.65in,
+            footskip=0.25in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Shixuan (Alan) Zhao -- Curriculum Vitae},
+  pdfauthor={Shixuan Zhao}
+}
+
+%----------------------------- Page layout -------------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\tolerance=2000
+\emergencystretch=1.5em
+\hyphenpenalty=4000
+\clubpenalty=10000
+\widowpenalty=10000
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize Shixuan Zhao}
+\fancyfoot[R]{\footnotesize\thepage}
+
+%----------------------------- Section headings --------------------------------
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[{\vspace{-2pt}\titlerule}]
+\titlespacing*{\section}{0pt}{9pt plus 2pt minus 1pt}{4pt}
+
+%----------------------------- Lists -------------------------------------------
+\setlist[itemize]{label=\textbullet, leftmargin=13pt, labelsep=5.5pt,
+  topsep=1.5pt, itemsep=1pt, parsep=0pt, partopsep=0pt, beginpenalty=10000}
+
+\newlist{publist}{enumerate}{1}
+\setlist[publist]{label={[\arabic*]}, leftmargin=22pt, labelsep=5.5pt,
+  topsep=3pt, itemsep=3pt, parsep=0pt, partopsep=0pt, beginpenalty=10000}
+
+%----------------------------- Entry commands ----------------------------------
+% \cvrow{left text (may wrap)}{right text}: one line with a right-aligned label.
+\newlength{\cvrightwd}
+\newcommand{\cvrow}[2]{%
+  \settowidth{\cvrightwd}{#2}%
+  \parbox[t]{\dimexpr\linewidth-\cvrightwd-1em\relax}{\raggedright #1\strut}%
+  \hfill\mbox{#2}\par}
+
+% Space that separates one entry from the next.
+\newcommand{\cvgap}{\par\vspace{6pt}}
+
+% \cvedu{institution}{dates}{degree}{GPA}
+\newcommand{\cvedu}[4]{\cvgap
+  \cvrow{\textbf{#1}}{#2}\nopagebreak
+  \cvrow{\textit{#3}}{\textit{#4}}}
+
+% \cvnote{small line under an entry}
+\newcommand{\cvnote}[1]{\nopagebreak{\small #1\par}}
+
+% \cventry{project title}{dates}{role; lab. advisors}
+\newcommand{\cventry}[3]{\cvgap
+  \cvrow{\textbf{#1}}{#2}\nopagebreak
+  {\itshape #3\par}\nopagebreak}
+
+% \cvline{item (may wrap)}{date}: one compact row with a right-aligned date.
+\newcommand{\cvline}[2]{%
+  \settowidth{\cvrightwd}{#2}%
+  \parbox[t]{\dimexpr\linewidth-\cvrightwd-1em\relax}{\raggedright\hangindent=1em\hangafter=1 #1\strut}%
+  \hfill\mbox{#2}\par\prevdepth=\dp\strutbox}
+
+% \cvsubhead{label}{note on the right}
+\newcommand{\cvsubhead}[2]{\par\cvrow{\textbf{#1}}{\footnotesize #2}\nopagebreak}
+
+\newcommand{\cvsep}{\hspace{0.8em}|\hspace{0.8em}}
+\newcommand{\me}{\textbf{Shixuan Zhao}}
+\newcommand{\eqc}{$^{\dagger}$}
+
+%===============================================================================
+\begin{document}
+
+%----------------------------- Heading -----------------------------------------
+{\centering
+  {\LARGE\bfseries SHIXUAN (ALAN) ZHAO}\par\vspace{5pt}
+  \href{mailto:sxuan@stanford.edu}{sxuan@stanford.edu}\cvsep
+  \href{https://alanszhao.com/}{alanszhao.com}\cvsep
+  \href{https://github.com/SXuanAlan}{github.com/SXuanAlan}\cvsep
+  \href{https://www.linkedin.com/in/shixuan-z-3074aa384}{linkedin.com/in/shixuan-z-3074aa384}\par}
+
+%----------------------------- Education ---------------------------------------
+\section{EDUCATION}
+
+\cvedu{Stanford University}{Sep 2025 -- Present}
+      {M.S. in Mechanical Engineering (Distinction in Research)}{GPA: 3.86/4.0}
+
+\cvedu{The University of Arizona}{Sep 2021 -- Jul 2025}
+      {B.S. in Mechanical Engineering, Summa Cum Laude}{GPA: 4.0/4.0}
+
+\cvedu{Hebei University of Technology}{Sep 2021 -- Jul 2025}
+      {B.Eng.\ in Mechanical Engineering (Dual Degree), Outstanding Graduate}{GPA: 3.95/4.0 (Rank 2/73)}
+
+%----------------------------- Research interests ------------------------------
+\section{RESEARCH INTERESTS}
+
+Robot learning for contact-rich tasks in extreme or hazardous settings. Interested in full-stack robotics, from
+hardware design to control and learning on real robots.
+
+%----------------------------- Publications ------------------------------------
+\section{PUBLICATIONS \& MANUSCRIPTS}
+
+\cvsubhead{Submitted / Under Review}{\textdagger\ Equal contribution.}
+\begin{publist}
+  \item Siyue Yao, Xiaochi Xie, \me, Yutong Li, Hao Li, Mark R. Cutkosky, Genliang Chen.
+        \textit{Lego-Like Stiffness Configuration of Planar Compliant Modules for Task-Specific Flexible Interfaces.}
+        Submitted to \textit{IEEE ICRA 2027}.
+        \href{https://arxiv.org/abs/2610.07319}{arXiv:2610.07319}, 2026 \textperiodcentered\
+        \href{https://compliant-wrist.github.io/}{Project page}.
+  \item Xiaochi Xie\eqc, Hao Li\eqc, \me, Siyue Yao, Shuran Song, Mark R. Cutkosky.
+        \textit{Fluorescence-Enhanced Whisker Array with Vision-Based Deformation Analysis for Underwater Source
+        Localization.} Submitted to \textit{IEEE ICRA 2027}.
+        \href{https://arxiv.org/abs/2610.07275}{arXiv:2610.07275}, 2026 \textperiodcentered\
+        \href{https://fluorescent-whisker.github.io/}{Project page}.
+  \item Tian-Ao Ren\eqc, Tongyu Wang\eqc, \me, Rohan Karunaratne, Tao Zhang, Rachel Thomasson, Mark R. Cutkosky.
+        \textit{DistalShift: How Distal Redundancy Shapes Robot Arm Motion and Joint Loading.}
+        Submitted to \textit{IEEE ICRA 2027}.
+        \href{https://ruggedizedwrist.github.io/}{Project page}.
+\end{publist}
+
+\vspace{2pt}
+\cvsubhead{In Preparation}{}
+\begin{publist}[resume]
+  \item \me\ et al. \textit{Humanoid Wall Climbing with Compliant Spines.} In preparation
+        \textperiodcentered\ \href{https://humanoid-climbing.github.io/brief/}{Project page}.
+\end{publist}
+
+%----------------------------- Research experience -----------------------------
+\section{RESEARCH EXPERIENCE}
+
+\cventry{Humanoid Wall Climbing with Compliant Spines}{Jan 2026 -- Present}
+        {Project lead; BDML. Advisor: Mark R. Cutkosky. Co-advisor: C. Karen Liu}
+\begin{itemize}
+  \item Lead a project co-developing hardware, testbeds, and robot learning for a 27-DoF humanoid climbing on
+        microspine palms, where human mocap is unavailable and pose data omits the contact wrenches holding a
+        climber on the wall.
+  \item Trained a student policy for 90\textdegree{} flat-wall climbing in simulation under an earlier palm model (a
+        single limit surface from median unit strength), which overestimated palm strength.
+  \item To capture the peel moments and cascading unit releases that model ignored, tested single microspine units
+        on a cinder block and proposed a Joint Survival Model that maps unit failure to whole-palm survival through
+        sequential release and load redistribution; it is sampled on the GPU inside training.
+  \item Used the model to guide three palm design iterations, which showed that the hinge must sit at the spine face
+        and led to a fork palm oriented by the wrist and a compliant shank palm on each foot.
+  \item Built an LLM-agent pipeline that writes each task as data and solves for whole-body motions the spines can
+        hold (a cinder-block flip, corner and column climbs), and trained PPO teacher policies in simulation under
+        the new model.
+  \item For hardware testing, built a stucco panel and a full-height framed wall and designed a cap-block corner
+        tower from the climbing motion; on the real robot, completed an initial ground squat test and staged the
+        block flip as the first hardware check of the contact model.
+\end{itemize}
+
+\cventry{Lego-Like Stiffness Configuration of Planar Compliant Modules}{2026}
+        {Co-author; BDML. Advisor: Mark R. Cutkosky}
+\begin{itemize}
+  \item Implemented the robot-arm control for the wrist--obstacle contact experiments, including high-speed
+        interaction at 1\,m/s in which the optimized wrist accommodates each contact with about 15\textdegree{} of
+        angular compliance.
+\end{itemize}
+
+\cventry{Fluorescence-Enhanced Whisker Array for Underwater Source Localization}{2026}
+        {Co-author; BDML. Advisors: Mark R. Cutkosky and Shuran Song}
+\begin{itemize}
+  \item Built the lightweight CNN that decodes 2\,s of whisker deformation, tracked by a single camera on five
+        fluorescent whiskers, into the planar position of an underwater flow source.
+  \item Trained only on stationary sources, the model reaches 88\,mm mean position error and 2.5\textdegree{} mean
+        bearing error across 124 test positions (108 unseen) and tracks moving sources in real time.
+\end{itemize}
+
+\cventry{DistalShift: How Distal Redundancy Shapes Robot Arm Motion and Joint Loading}{2026}
+        {Co-author; BDML. Advisor: Mark R. Cutkosky}
+\begin{itemize}
+  \item Built the controller pipeline that integrates a 2-DoF add-on wrist with the 7-DoF arm carrying it, packaging
+        wrist and arm control as reusable, robust primitives within a manager-based architecture; the wrist
+        reorients an ultrasound probe at the tool so the arm sweeps less space and carries less joint load.
+\end{itemize}
+
+% \kern0pt splits the bold ffi ligature so the word stays searchable in the PDF.
+\cventry{Ef\kern0pt ficient EEG Decoding for Real-Time BCI}{Jan 2025 -- Jun 2025}
+        {Senior design project; Hebei University of Technology. Tools: Python, PyTorch}
+\begin{itemize}
+  \item Designed a lightweight CNN based on EEGNet that combines a Dilated-Inception Block for multi-scale
+        features, Efficient Channel-Temporal Attention, and Ghost Modules to reduce model cost.
+\end{itemize}
+
+\cventry{Motor-Imagery EEG Brain--Computer Interface}{Jul 2024 -- Sep 2024}
+        {Research Intern; Institute of Automation, Chinese Academy of Sciences (CASIA). Advisor: Xiaohu Zhou}
+\begin{itemize}
+  \item Designed a motor-imagery paradigm and EEG processing pipeline for a non-invasive brain--computer interface.
+  \item Developed multi-process online BCI programs that control ping-pong games in real time.
+\end{itemize}
+
+\cventry{RoboBLUE Campus Welcome Robot}{Sep 2022 -- Aug 2023}
+        {Undergraduate Research Assistant; Hebei University of Technology. Supervisors: Lixin Sun and E Cheng}
+\begin{itemize}
+  \item Designed RoboBLUE, a campus welcome robot: chassis design, 3D prototyping, and Omron PLC programming.
+\end{itemize}
+
+%----------------------------- Honors & awards --------------------------------
+\section{HONORS \& AWARDS}
+
+\cvline{\textbf{Dean's List with Distinction}, The University of Arizona}{2024}
+\cvline{\textbf{Outstanding Student Leader}, Hebei University of Technology}{2023}
+\cvline{\textbf{Second Prize, Hebei Province}, National Undergraduate Mechanical Innovation Competition:
+        designed and 3D-printed the structure of a pipeline inspection robot with inchworm-inspired wheels}{2022}
+
+%----------------------------- Technical skills --------------------------------
+\section{TECHNICAL SKILLS}
+
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l@{\hspace{1.2em}}>{\raggedright\arraybackslash}X@{}}
+  Robot Learning \& Control & Deep RL, Imitation Learning, Whole-Body Control, Contact Modeling, Sim-to-Real \\
+  Programming               & Python, C/C++, MATLAB \\
+  Simulation \& Frameworks  & PyTorch, MuJoCo / MjLab, Isaac Gym, Isaac Sim, ROS 2, OpenCV \\
+  Hardware \& Design        & SolidWorks, ANSYS, ABAQUS, 3D Printing, STM32, Arduino, Raspberry Pi \\
+\end{tabularx}
+
+%----------------------------- Additional experience ---------------------------
+\section{ADDITIONAL EXPERIENCE}
+
+\cvline{\textbf{Research Intern}, Stanford Robotics Center, Stanford University}{Jun 2026 -- Sep 2026}
+\cvline{\textbf{Teaching Assistant}, AME 302: Numerical Methods (designed project and exam problems)}{Mar 2025 -- Jun 2025}
+\cvline{\textbf{Course Grader}, AME 324A: Mechanical Behavior of Engineering Materials}{Sep 2024 -- Dec 2024}
+\cvline{\textbf{Teaching Assistant}, CIS Summer Onsite Session: Wireless and Mobile Health (machine learning and
+        wearable devices), supervised by Nabil Alshurafa (Northwestern University)}{Jul 2024}
+\cvline{\textbf{President}, Student Union of Arizona College of Technology}{2023 -- 2024}
+\cvline{\textbf{Director of the Academic Department}, Student Union of Arizona College of Technology}{2021 -- 2023}
+\cvline{\textbf{Product Intern}, Intelligent Camera Product Division, Tianjin Hualai Technology Co., Ltd.}{Jul 2022}
+
+\end{document}
