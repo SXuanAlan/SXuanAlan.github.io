@@ -121,11 +121,6 @@
 \cvedu{Hebei University of Technology}{Sep 2021 -- Jul 2025}
       {B.Eng.\ in Mechanical Engineering (Dual Degree), Outstanding Graduate}{GPA: 3.95/4.0 (Rank 2/73)}
 
-%----------------------------- Research interests ------------------------------
-\section{RESEARCH INTERESTS}
-
-Robot learning for contact-rich tasks in extreme or hazardous settings. Interested in full-stack robotics, from
-hardware design to control and learning on real robots.
 
 %----------------------------- Publications ------------------------------------
 \section{PUBLICATIONS \& MANUSCRIPTS}
@@ -161,16 +156,15 @@ hardware design to control and learning on real robots.
 \cventry{Humanoid Wall Climbing with Compliant Spines}{Jan 2026 -- Present}
         {Project lead; BDML. Advisor: Mark R. Cutkosky. Co-advisor: C. Karen Liu}
 \begin{itemize}
-  \item Lead a project co-developing hardware, testbeds, and robot learning for a 27-DoF humanoid climbing on
-        microspine palms, where human mocap is unavailable and pose data omits the contact wrenches holding a
+  \item Lead a project co-developing testing infrastructure, hardware, and robot learning for a 27-DoF humanoid climbing on
+        microspine palms, where human mocap is unavailable and omits the contact wrenches holding a
         climber on the wall.
   \item Trained a student policy for 90\textdegree{} flat-wall climbing in simulation under an earlier palm model (a
         single limit surface from median unit strength), which overestimated palm strength.
-  \item To capture the peel moments and cascading unit releases that model ignored, tested single microspine units
+  \item To capture the peel moments and cascading unit releases, tested single microspine units
         on a cinder block and proposed a Joint Survival Model that maps unit failure to whole-palm survival through
-        sequential release and load redistribution; it is sampled on the GPU inside training.
-  \item Used the model to guide three palm design iterations, which showed that the hinge must sit at the spine face
-        and led to a fork palm oriented by the wrist and a compliant shank palm on each foot.
+        sequential release and load redistribution.
+  \item Used the model to guide three palm design iterations, which showed that the instantaneous center of rotation must sit close to the contact surface and leading to a wrist-oriented fork palm with a compliant shank palm on each foot
   \item Built an LLM-agent pipeline that writes each task as data and solves for whole-body motions the spines can
         hold (a cinder-block flip, corner and column climbs), and trained PPO teacher policies in simulation under
         the new model.
@@ -200,7 +194,7 @@ hardware design to control and learning on real robots.
         {Co-author; BDML. Advisor: Mark R. Cutkosky}
 \begin{itemize}
   \item Built the controller pipeline that integrates a 2-DoF add-on wrist with the 7-DoF arm carrying it, packaging
-        wrist and arm control as reusable, robust primitives within a manager-based architecture; the wrist
+        wrist and arm control primitives and configuring asynchronous communication to enable the wrist and arm to be compatible with a 1 Hz high-speed control loop. The wrist
         reorients an ultrasound probe at the tool so the arm sweeps less space and carries less joint load.
 \end{itemize}
 
@@ -210,6 +204,8 @@ hardware design to control and learning on real robots.
 \begin{itemize}
   \item Designed a lightweight CNN based on EEGNet that combines a Dilated-Inception Block for multi-scale
         features, Efficient Channel-Temporal Attention, and Ghost Modules to reduce model cost.
+    \item On BCI Competition IV-2a (4-class motor imagery, 9 subjects, 5 seeds), raised mean within-subject
+      accuracy over EEGNet from 73.8\% to 75.9\%, with the largest gain on the weakest subject (47.8\% to 58.5\%).
 \end{itemize}
 
 \cventry{Motor-Imagery EEG Brain--Computer Interface}{Jul 2024 -- Sep 2024}
