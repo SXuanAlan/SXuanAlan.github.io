@@ -113,7 +113,7 @@
 \section{EDUCATION}
 
 \cvedu{Stanford University}{Sep 2025 -- Present}
-      {M.S. in Mechanical Engineering (Distinction in Research)}{GPA: 3.86/4.0}
+      {M.S. in Mechanical Engineering (Distinction in Research)}{GPA: 3.88/4.0}
 
 \cvedu{The University of Arizona}{Sep 2021 -- Jul 2025}
       {B.S. in Mechanical Engineering, Summa Cum Laude}{GPA: 4.0/4.0}
@@ -157,14 +157,14 @@
         {Project lead; BDML. Advisor: Mark R. Cutkosky. Co-advisor: C. Karen Liu}
 \begin{itemize}
   \item Lead a project co-developing testing infrastructure, hardware, and robot learning for a 27-DoF humanoid climbing on
-        microspine palms, where human mocap is unavailable and omits the contact wrenches holding a
+        microspine palms, where human mocap omits the contact wrenches holding a
         climber on the wall.
   \item Trained a student policy for 90\textdegree{} flat-wall climbing in simulation under an earlier palm model (a
         single limit surface from median unit strength), which overestimated palm strength.
   \item To capture the peel moments and cascading unit releases, tested single microspine units
         on a cinder block and proposed a Joint Survival Model that maps unit failure to whole-palm survival through
         sequential release and load redistribution.
-  \item Used the model to guide three palm design iterations, which showed that the instantaneous center of rotation must sit close to the contact surface and led to a wrist-oriented fork palm with a compliant shank palm on each foot
+  \item Used the model to guide three palm design iterations, which showed that the instantaneous center of rotation must sit close to the contact surface and led to a wrist-oriented fork palm with a compliant shank palm on each foot.
   \item Built an LLM-agent pipeline that writes each task as data and solves for whole-body motions the spines can
         hold (a cinder-block flip, corner and column climbs), and trained PPO teacher policies in simulation under
         the new model.
@@ -194,7 +194,7 @@
         {Co-author; BDML. Advisor: Mark R. Cutkosky}
 \begin{itemize}
   \item Built the controller pipeline that integrates a 2-DoF add-on wrist with the 7-DoF arm carrying it, packaging
-        wrist and arm control primitives and configuring asynchronous communication to enable the wrist and arm to be compatible with a 1k Hz high-speed control loop. The wrist
+        wrist and arm control primitives and configuring asynchronous communication between 500\,Hz wrist joint control and about 100\,Hz host-side arm--wrist coordination. The wrist
         reorients an ultrasound probe at the tool so the arm sweeps less space and carries less joint load.
 \end{itemize}
 
@@ -205,7 +205,7 @@
   \item Designed a lightweight CNN based on EEGNet that combines a Dilated-Inception Block for multi-scale
         features, Efficient Channel-Temporal Attention, and Ghost Modules to reduce model cost.
     \item On BCI Competition IV-2a (4-class motor imagery, 9 subjects, 5 seeds), raised mean within-subject
-      accuracy over EEGNet from 73.8\% to 75.9\%, with the largest gain on the weakest subject (47.8\% to 58.5\%).
+      accuracy over EEGNet from 73.8\% to 75.9\%, with the largest gain on the weakest subject (47.8\% to 58.4\%).
 \end{itemize}
 
 \cventry{Motor-Imagery EEG Brain--Computer Interface}{Jul 2024 -- Sep 2024}
